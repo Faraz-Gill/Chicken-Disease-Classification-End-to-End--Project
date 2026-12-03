@@ -1,0 +1,29 @@
+from cnnClassification import logger
+from cnnClassification.config.configuration import ConfigurationManager
+from cnnClassification.components.evaluation import Evaluation
+
+
+STAGE_NAME = "Evaluation Stage"
+
+class EvaluationPipeline:
+    def __init__(self):
+        pass
+
+    def main(self):
+        config = ConfigurationManager()
+        val_config = config.get_validation_config()
+        evaluation = Evaluation(config=val_config)
+        evaluation.evaluation()
+        evaluation.save_score()
+
+
+if __name__ == "__main__":
+    try:
+        logger.info(f"*********************")
+        logger.info(f">>>>> stage {STAGE_NAME} started >>>>>\n\nx=================x")
+        obj = EvaluationPipeline()
+        obj.main()
+        logger.info(f">>>>> stage {STAGE_NAME} completed <<<<<\n\nx================x")
+    except Exception as e:
+        logger.exception(e)
+        raise

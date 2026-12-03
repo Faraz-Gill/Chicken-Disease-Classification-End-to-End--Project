@@ -41,3 +41,15 @@ class TrainingConfig:
     params_image_size: list
 
 
+from dataclasses import dataclass
+from pathlib import Path
+
+@dataclass(frozen=True)
+class EvaluationConfig:
+    path_to_model: Path
+    training_data: Path
+    all_params: dict
+    params_image_size: list
+    params_batch_size: int
+
+
