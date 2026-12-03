@@ -1,7 +1,7 @@
 from cnnClassification import logger
 from cnnClassification.pipeline.stage_01_ingestion import DataIngestionTrainingPipeline
 from cnnClassification.pipeline.stage_02_prepare_base_model import PrepareBaseModelTrainingPipeline
-from cnnClassification.pipeline.stage_03_prepare_callbacks import PrepareCalbacksTrainingPipeline
+from cnnClassification.pipeline.stage_03_training import ModelTrainingPipeline
 
 
 STAGE_NAME = "Data Ingestion Stage"
@@ -25,13 +25,14 @@ except Exception as e:
     logger.exception(e)
     raise
 
+STAGE_NAME = "Training"
 
-STAGE_NAME = "Prepare Callbacks"
 try:
-    logger.info(f">>>>> stage {STAGE_NAME} started >>>>>\n\nx============x")
-    obj = PrepareCalbacksTrainingPipeline()
+    logger.info(f"*******************")
+    logger.info(f">>>>> stage {STAGE_NAME} started <<<<<")
+    obj = ModelTrainingPipeline()
     obj.main()
-    logger.info(f">>>>> stage {STAGE_NAME} completed\n\nx===============x")
+    logger.info(f">>>>> stage {STAGE_NAME} completed >>>>>")
 except Exception as e:
     logger.exception(e)
     raise
