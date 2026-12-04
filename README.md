@@ -297,5 +297,126 @@ Run Docker Container
 Application Deployment
 ```
 
+# **Azure CI/CD Deployment with GitHub Actions**
+
+## **Deployment Architecture**
+
+```text
+GitHub Repository
+        │
+        ▼
+GitHub Actions
+        │
+        ▼
+Build Docker Image
+        │
+        ▼
+Push Image to Azure Container Registry (ACR)
+        │
+        ▼
+Azure Web App
+        │
+        ▼
+Pull Docker Image
+        │
+        ▼
+Run Application
+```
+
+---
+
+## **Deployment Steps**
+
+### **Step 1: Build the Docker Image**
+
+Run the following command from the project root:
+
+```bash
+docker build -t chickenapp.azurecr.io/chicken:latest .
+```
+
+---
+
+### **Step 2: Login to Azure Container Registry (ACR)**
+
+```bash
+docker login chickenapp.azurecr.io
+```
+
+Enter your Azure Container Registry credentials when prompted.
+
+---
+
+### **Step 3: Push the Docker Image to ACR**
+
+```bash
+docker push chickenapp.azurecr.io/chicken:latest
+```
+
+This uploads the Docker image to Azure Container Registry.
+
+---
+
+### **Step 4: Create an Azure Web App**
+
+Create an Azure Web App configured to use Docker containers.
+
+Configure:
+
+- Resource Group
+- App Service Plan
+- Web App Name
+- Container Settings
+
+---
+
+### **Step 5: Deploy the Docker Image**
+
+Configure the Azure Web App to pull the image from ACR:
+
+```text
+chickenapp.azurecr.io/chicken:latest
+```
+
+Azure Web App will:
+
+1. Pull the latest Docker image from Azure Container Registry.
+2. Start the container.
+3. Expose the application through the Web App URL.
+
+---
+
+## **GitHub Actions Workflow**
+
+The CI/CD pipeline performs the following:
+
+1. Checkout source code.
+2. Build Docker image.
+3. Login to Azure Container Registry.
+4. Push Docker image to ACR.
+5. Deploy the latest image to Azure Web App.
+
+---
+
+## **Required GitHub Secrets**
+
+Add the following secrets in:
+
+```text
+Repository Settings
+→ Secrets and Variables
+→ Actions
+```
+
+```text
+AZURE_CLIENT_ID
+AZURE_CLIENT_SECRET
+AZURE_TENANT_ID
+AZURE_SUBSCRIPTION_ID
+AZURE_CONTAINER_REGISTRY
+AZURE_CONTAINER_REGISTRY_USERNAME
+AZURE_CONTAINER_REGISTRY_PASSWORD
+```
+
 
 
